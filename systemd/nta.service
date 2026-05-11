@@ -1,0 +1,13 @@
+[Unit]
+Description=nta MCP desktop notification server
+After=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/nta/nta.env
+ExecStart=%h/.local/bin/nta -mode remote -addr 127.0.0.1:55853 -path /mcp
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=default.target
